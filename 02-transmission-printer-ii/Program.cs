@@ -6,6 +6,7 @@ class Program
         PrintTransmission("Dock", "Gate unlocked");
 
         // TODO: Kall også din tredje overload.
+        PrintTransmission("Security", "System failure", 1);
     }
 
     static void PrintTransmission(string message)
@@ -19,4 +20,8 @@ class Program
     }
 
     // TODO: Lag tredje overload.
+    static void PrintTransmission(string sender, string message, int priority)
+    {
+        Console.WriteLine($"[{sender}] {message} [PRIORITY] {priority}");
+    }
 }
