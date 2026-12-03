@@ -11,3 +11,30 @@ List<Creature> creatures = new List<Creature>
 // TODO: Les filen.
 // TODO: Rekonstruer gyldige Creature-objekter i en ny liste.
 // TODO: Skriv resultatet.
+List<string> linjer = new List<string>();
+
+foreach (Creature creature in creatures)
+{
+    linjer.Add(creature.LinjeFile());
+}
+
+File.WriteAllLines(path, linjer);
+
+string[] lagredeLinjer = File.ReadAllLines(path);
+
+List<Creature> loadedCreatures = new List<Creature>();
+
+foreach (string linje in lagredeLinjer)
+{
+    Creature creature = Creature.FromLinjeFile(linje);
+
+    if (creature != null)
+    {
+        loadedCreatures.Add(creature);
+    }
+}
+
+foreach (Creature creature in loadedCreatures)
+{
+    Console.WriteLine($"{creature.Name} | {creature.Species} | Energy: {creature.Energy}");
+}
